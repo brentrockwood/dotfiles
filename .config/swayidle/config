@@ -1,9 +1,9 @@
 # Keep a resume hook armed so input wakes a display powered off by swaylock.
 timeout 1 "true" resume "swaymsg 'output * power on'"
 
-# Lock after 10 minutes, then immediately power off the display.
-# Any input powers the display back on; swaylock remains responsible for auth.
-timeout 600 "swaylock -f && swaymsg 'output * power off'"
+# A second swaylock fails if input woke a locked display. Blank it anyway.
+timeout 600 "swaylock -f"
+timeout 605 "swaymsg 'output * power off'"
 
 # After 30 minutes, sleep only on battery. The idle hint lets the power monitor
 # catch an AC disconnect that happens after this timeout has already elapsed.
