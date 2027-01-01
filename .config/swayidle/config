@@ -3,7 +3,7 @@ timeout 1 "true" resume "swaymsg 'output * power on'"
 
 # An existing lock rejects a second swaylock after input wakes the display.
 # Any input powers the display back on; swaylock remains responsible for auth.
-timeout 600 "(swaylock -f || pgrep -u $(id -u) -x swaylock >/dev/null) && swaymsg 'output * power off'"
+timeout 600 "$HOME/bin/idle-suspend-policy --lock && swaymsg 'output * power off'"
 
 # After 30 minutes, sleep only on battery. The idle hint lets the power monitor
 # catch an AC disconnect that happens after this timeout has already elapsed.
@@ -11,8 +11,8 @@ idlehint 1800
 timeout 1800 "$HOME/bin/idle-suspend-policy --check" resume "$HOME/bin/idle-suspend-policy --reset"
 
 # Lock before suspend and when logind explicitly requests a session lock.
-before-sleep "swaylock -f"
-lock "swaylock -f && swaymsg 'output * power off'"
+before-sleep "$HOME/bin/idle-suspend-policy --lock"
+lock "$HOME/bin/idle-suspend-policy --lock && swaymsg 'output * power off'"
 
 # Ensure the display is on after resume or an explicit unlock.
 after-resume "$HOME/bin/idle-suspend-policy --reset; swaymsg 'output * power on'"
