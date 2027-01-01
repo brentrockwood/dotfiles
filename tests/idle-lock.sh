@@ -13,6 +13,12 @@ swaylock() {
   echo $! >"$XDG_RUNTIME_DIR/pid"
 }
 export -f swaylock
+
+# A failed attempt may still hold its shared probe when readiness arrives.
+exec 8>"$SWAYSOCK.lock"
+flock -sn 8
+sleep 0.2 &
+exec 8>&-
 bin/idle-suspend-policy --lock
 bin/idle-suspend-policy --lock
 if SWAYSOCK=$XDG_RUNTIME_DIR/other bin/idle-suspend-policy --lock; then exit 1; fi

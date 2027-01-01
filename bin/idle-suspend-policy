@@ -14,11 +14,12 @@ usage() {
 # Swaylock inherits fd 9. Publish this compositor's lock only after -f
 # confirms readiness; the kernel releases it when the locker exits.
 if [[ $# == 1 && $1 == --lock ]]; then
-  if [[ -z ${SWAYSOCK:-} ]] || ! exec 9>"$SWAYSOCK.lock"; then
+  if [[ -z ${SWAYSOCK:-} ]] || ! exec 9>>"$SWAYSOCK.lock"; then
     exec swaylock -f
   fi
   if swaylock -f; then
-    flock -n 9
+    # Let a concurrent failed attempt finish its short shared probe.
+    flock -w 1 9
   else
     # Shared probes cannot mistake each other for a confirmed exclusive lock.
     if flock -sn -E 42 9; then
