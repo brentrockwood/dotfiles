@@ -104,7 +104,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # Lock and laptop keys
-bindsym $mod+Shift+s exec sh -c '$HOME/bin/idle-suspend-policy --lock && swaymsg "output * power off"'
+bindsym $mod+Shift+s exec sh -c 'swaylock -f && swaymsg "output * power off"'
 bindsym --locked XF86AudioMute exec $HOME/bin/volume-osd mute
 bindsym --locked XF86AudioLowerVolume exec $HOME/bin/volume-osd down
 bindsym --locked XF86AudioRaiseVolume exec $HOME/bin/volume-osd up

@@ -78,7 +78,7 @@ The general CLI prerequisite scripts also install `wl-clipboard` and `xclip` so 
 
 `swayidle` and `idle-suspend-policy` implement this sequence:
 
-1. after 10 minutes idle, lock and power off the OLED;
+1. after 10 minutes idle, try to lock the session. Five seconds later, turn off the displays even if the lock attempt failed;
 2. after 30 minutes idle on battery, request suspend-then-hibernate;
 3. remain awake indefinitely on AC, but suspend if AC is disconnected after the session is already idle;
 4. lock before any system sleep; and
